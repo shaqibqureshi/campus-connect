@@ -115,12 +115,9 @@ AUTHENTICATION_BACKENDS = [
 ACCOUNT_ADAPTER = 'home.adapters.CollegeDomainRestrictionAdapter'
 
 
-
 ACCOUNT_LOGIN_METHODS = {"email"}
+
 ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*", "password2*"]
-ACCOUNT_EMAIL_REQUIRED = True
-ACCOUNT_USERNAME_REQUIRED = False
-ACCOUNT_AUTHENTICATION_METHOD = 'email'
 # settings.py
 ACCOUNT_SIGNUP_FORM_CLASS = None  # disables extra signup forms
 
@@ -165,6 +162,3 @@ SOCIALACCOUNT_EMAIL_REQUIRED = True
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
-
-
-
