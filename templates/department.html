@@ -106,9 +106,11 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/classroom.js' %}"></script>
+<!-- ✅ Define notesData BEFORE the main JS file -->
 <script>
-    // Pass Django notes into JS
     const notesData = JSON.parse('{{ notes|safe|escapejs }}');
 </script>
+
+<!-- ✅ Load classroom.js after notesData is defined -->
+<script src="{% static 'js/classroom.js' %}"></script>
 {% endblock %}

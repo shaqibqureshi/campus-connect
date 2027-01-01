@@ -15,7 +15,7 @@ const badgeColors = {
     "DEFAULT": "badge-indigo"
 };
 
-// Initialize page
+// ========== ON PAGE LOAD ==========
 document.addEventListener('DOMContentLoaded', function() {
     renderNotes(filteredNotes);
     updateCounter();
@@ -25,10 +25,15 @@ document.addEventListener('DOMContentLoaded', function() {
     if (searchInput) {
         searchInput.addEventListener('input', debounce(filterNotes, 300));
     }
+
+    // ✅ Added listeners for dropdowns
+    document.getElementById('branchFilter')?.addEventListener('change', filterNotes);
+    document.getElementById('subjectFilter')?.addEventListener('change', filterNotes);
+    document.getElementById('semesterFilter')?.addEventListener('change', filterNotes);
+    document.getElementById('professorFilter')?.addEventListener('change', filterNotes);
 });
 
 // ========== RENDER NOTES ==========
-
 function renderNotes(notes) {
     const notesGrid = document.getElementById('notesGrid');
     notesGrid.innerHTML = '';
@@ -74,7 +79,6 @@ function renderNotes(notes) {
 }
 
 // ========== FILTERING ==========
-
 function filterNotes() {
     const searchTerm = document.getElementById('searchInput').value.toLowerCase();
     const branch = document.getElementById('branchFilter').value;
@@ -129,16 +133,14 @@ function debounce(func, wait) {
     };
 }
 
-// ========== DYNAMIC NOTE ADDITION (after upload) ==========
-
+// ========== DYNAMIC NOTE ADDITION ==========
 function addNote(note) {
-    notesData.unshift(note);  // add new note at start
+    notesData.unshift(note); // add new note at start
     filteredNotes = [...notesData];
     renderNotes(filteredNotes);
     updateCounter();
 }
 
-// Optional: handle click on View/Download buttons
 function viewNote(link) {
     window.open(link, '_blank');
 }

@@ -65,4 +65,3 @@ def upload_page(request):
 
     return render(request, 'upload_page.html')
 
-
