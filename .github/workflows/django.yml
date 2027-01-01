@@ -1,0 +1,24 @@
+name: Campus Connect CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t campus-connect .
+
+      - name: Check Django configuration
+        run: docker run --rm campus-connect check
+
+      - name: Run automated tests
+        run: docker run --rm campus-connect test
