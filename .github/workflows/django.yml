@@ -33,8 +33,12 @@ jobs:
 
       - name: Tag Docker image
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: docker tag campus-connect iamshaqib/campus-connect:latest
+        run: |
+          docker tag campus-connect iamshaqib/campus-connect:latest
+          docker tag campus-connect iamshaqib/campus-connect:${{ github.sha }}
 
       - name: Push Docker image
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: docker push iamshaqib/campus-connect:latest
+        run: |
+          docker push iamshaqib/campus-connect:latest
+          docker push iamshaqib/campus-connect:${{ github.sha }}
