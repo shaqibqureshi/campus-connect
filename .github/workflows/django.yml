@@ -17,11 +17,11 @@ jobs:
       - name: Build Docker image
         run: docker build -t campus-connect .
 
-      - name: Check Django configuration
-        run: docker run --rm -e SECRET_KEY=ci-test-only-key campus-connect check
+      - name: Django system check
+        run: docker run --rm -e SECRET_KEY=ci-test-only-key campus-connect python manage.py check
 
-      - name: Run automated tests
-        run: docker run --rm -e SECRET_KEY=ci-test-only-key campus-connect test
+      - name: Run tests
+        run: docker run --rm -e SECRET_KEY=ci-test-only-key campus-connect python manage.py test
 
 
       - name: Login to Docker Hub
