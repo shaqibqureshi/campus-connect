@@ -47,44 +47,44 @@ jobs:
       needs: build-and-test
       if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
-    runs-on: ubuntu-latest
+      runs-on: ubuntu-latest
 
-    concurrency:
-      group: campus-connect-production
-      cancel-in-progress: false
+      concurrency:
+        group: campus-connect-production
+        cancel-in-progress: false
 
-    permissions:
-      id-token: write
-      contents: read
+      permissions:
+        id-token: write
+        contents: read
 
-    steps:
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-          aws-region: ap-south-1
+      steps:
+        - name: Configure AWS credentials
+          uses: aws-actions/configure-aws-credentials@v4
+          with:
+            role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+            aws-region: ap-south-1
 
-      - name: Deploy to EC2 using SSM
-        run: |
-          COMMAND_ID=$(aws ssm send-command \
+        - name: Deploy to EC2 using SSM
+          run: |
+            COMMAND_ID=$(aws ssm send-command \
             --instance-ids "i-01d4fd5ee10aac4bd" \
             --document-name "AWS-RunShellScript" \
             --parameters "commands=[\"bash /home/ubuntu/campus-connect/deploy.sh $GITHUB_SHA\"]" \
             --query "Command.CommandId" \
             --output text)
 
-          echo "Command ID: $COMMAND_ID"
+            echo "Command ID: $COMMAND_ID"
 
-          if aws ssm wait command-executed \
+            if aws ssm wait command-executed \
             --command-id "$COMMAND_ID" \
             --instance-id "i-01d4fd5ee10aac4bd"; then
             RESULT=0
-          else
+            else
             RESULT=1
-          fi
+            fi
 
-          aws ssm get-command-invocation \
+            aws ssm get-command-invocation \
             --command-id "$COMMAND_ID" \
             --instance-id "i-01d4fd5ee10aac4bd"
 
-          exit "$RESULT"
+            exit "$RESULT"
