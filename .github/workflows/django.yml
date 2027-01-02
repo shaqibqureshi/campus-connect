@@ -43,7 +43,7 @@ jobs:
           docker push iamshaqib/campus-connect:latest
           docker push iamshaqib/campus-connect:${{ github.sha }}
 
-    deploy:
+  deploy:
       needs: build-and-test
       if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
